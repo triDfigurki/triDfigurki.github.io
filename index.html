@@ -9,10 +9,9 @@
 
         /* --- ЦВЕТА В СТИЛЕ GITHUB (ТЕМНАЯ ТЕМА) --- */
         :root {
-            --bg-color: #0d1117;       /* Фон GitHub */
-            --text-main: #c9d1d9;      /* Основной текст */
-            --text-bright: #ffffff;    /* Яркий белый */
-            --accent: #58a6ff;         /* Синий акцент GitHub */
+            --bg-color: #0d1117;
+            --text-main: #c9d1d9;
+            --text-bright: #ffffff;
         }
 
         body, html {
@@ -25,7 +24,6 @@
             scroll-behavior: smooth;
         }
 
-        /* --- АНИМАЦИИ ПОЯВЛЕНИЯ --- */
         .fade-up {
             opacity: 0;
             transform: translateY(40px);
@@ -36,7 +34,7 @@
             transform: translateY(0);
         }
 
-        /* --- ГЛАВНЫЙ ЭКРАН (КАК НА 1 ФОТО) --- */
+        /* --- ГЛАВНЫЙ ЭКРАН --- */
         .hero {
             display: flex;
             align-items: center;
@@ -45,10 +43,8 @@
             padding: 50px 5%;
             box-sizing: border-box;
             position: relative;
-            overflow: hidden;
         }
 
-        /* Текст "3D печать" */
         .hero-title {
             position: absolute;
             top: 15%;
@@ -57,7 +53,7 @@
             display: flex;
             flex-direction: column;
             line-height: 0.9;
-            pointer-events: none; /* Чтобы текст не мешал кликать */
+            pointer-events: none;
         }
 
         .hero-title .text-3d {
@@ -75,11 +71,10 @@
             margin-top: -20px;
         }
 
-        /* Фигурка пары по центру/справа */
         .hero-img-container {
             position: relative;
             z-index: 5;
-            margin-left: 20%; /* Сдвигаем вправо от текста */
+            margin-left: 20%; 
             margin-top: 50px;
         }
 
@@ -103,7 +98,7 @@
             font-weight: 300;
         }
 
-        /* --- ГАЛЕРЕЯ (КАК НА 2 ФОТО) --- */
+        /* --- ГАЛЕРЕЯ --- */
         .gallery-section {
             position: relative;
             padding: 50px 10%;
@@ -111,10 +106,8 @@
             flex-direction: column;
             gap: 80px;
             perspective: 1000px;
-            overflow: hidden;
         }
 
-        /* Верхний ряд (Девушка слева, Семья справа) */
         .row-top {
             display: flex;
             justify-content: space-between;
@@ -122,28 +115,26 @@
             width: 100%;
         }
 
-        /* Нижний ряд (Парень по центру) */
         .row-bottom {
             display: flex;
             justify-content: center;
             width: 100%;
-            margin-top: -50px; /* Наложение */
+            margin-top: -50px;
         }
 
         .figure {
-            display: flex;
+            display893: flex;
             flex-direction: column;
-            align-items: center;
+           -. align-items: center;
             transition: transform 0.1s linear;
         }
 
-        .figure img {
+       663  .figure img {
             width: 100%;
             height: auto;
-            filter: drop-shadow(0px 25px 30px rgba(0, 0, 0, 0.9));
+            filter: drop-shadow3(0px 25px 30px rgba(0, 0, 0, 0.9));
         }
 
-        /* Размеры фигурок */
         .figure-girl { max-width: 300px; }
         .figure-family { max-width: 350px; margin-top: 50px; }
         .figure-boy { max-width: 280px; }
@@ -185,20 +176,17 @@
 
         .btn:hover {
             background: #30363d;
-            border-color: var(--accent);
             transform: translateY(-3px);
         }
 
         .btn svg { width: 24px; height: 24px; fill: #fff; }
 
-        /* --- АНИМАЦИЯ ПАРЕНИЯ --- */
         @keyframes float {
             0% { transform: translateY(0px); }
             50% { transform: translateY(-15px); }
             100% { transform: translateY(0px); }
         }
 
-        /* --- АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ --- */
         @media (max-width: 900px) {
             .hero { flex-direction: column; justify-content: flex-start; padding-top: 120px;}
             .hero-title { position: relative; top: 0; left: 0; align-items: center; text-align: center; margin-bottom: 40px;}
@@ -222,80 +210,36 @@
         </div>
         
         <div class="hero-img-container fade-up" style="transition-delay: 0.3s;">
-            <!-- Здесь мы используем стилизованную композицию пары -->
-            <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0px 30px 40px rgba(0,0,0,0.9));">
-                <!-- Основание -->
-                <ellipse cx="200" cy="470" rx="140" ry="30" fill="#e0e0e0" />
-                <ellipse cx="200" cy="465" rx="140" ry="30" fill="#ffffff" />
-                <!-- Парень -->
-                <path d="M 150 150 Q 180 160 190 200 L 180 400 L 150 460 L 170 465 L 190 400 L 210 350 L 210 200 Z" fill="#f0f0f0" />
-                <circle cx="170" cy="120" r="30" fill="#ffffff" />
-                <!-- Девушка -->
-                <path d="M 230 180 Q 260 190 250 230 L 260 410 L 230 460 L 250 465 L 260 410 L 280 380 L 270 230 Z" fill="#ffffff" />
-                <circle cx="240" cy="150" r="28" fill="#ffffff" />
-                <!-- Рука обнимает -->
-                <path d="M 180 220 Q 210 210 230 220" stroke="#f0f0f0" stroke-width="15" stroke-linecap="round" fill="none" />
-            </svg>
+            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=600&auto=format&fit=crop&fm=webp&bg=transparent" alt="3D Пара" style="filter: brightness(0) invert(1) drop-shadow(0px 30px 40px rgba(0,0,0,0.9)); opacity: 0.9;">
         </div>
     </section>
 
-    <!-- ОПИСАНИЕ -->
+    <!-- ОПИСАНИЕ (ОБНОВЛЕННЫЙ ТЕКСТ) -->
     <section class="description-section fade-up">
         <p>Детализированные 3D фигурки по вашим фотографиям!<br>
-        Идеальный и очень уникальный подарок на любой праздник.<br><br>
-        Также есть возможность печати любых других предметов по вашему желанию. Для заказа пишите в Telegram или WhatsApp.</p>
+        Идеальный и очень уникальный подарок на любой праздник<br><br>
+        Также есть возможность печати любых других предметов по вашему желанию</p>
     </section>
 
-    <!-- ГАЛЕРЕЯ (Как на 2 фото) -->
+    <!-- ГАЛЕРЕЯ -->
     <section class="gallery-section">
         
-        <!-- Верхний ряд -->
         <div class="row-top">
-            <!-- Девушка с собакой (Слева) -->
+            <!-- Девушка с собакой -->
             <div class="figure figure-girl fade-up">
-                <svg viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0px 25px 30px rgba(0,0,0,0.9));">
-                    <!-- Основание -->
-                    <ellipse cx="100" cy="380" rx="80" ry="15" fill="#e0e0e0" />
-                    <!-- Девушка -->
-                    <path d="M 80 150 Q 110 160 120 200 L 130 350 L 100 380 L 120 380 L 120 350 L 100 250 L 90 350 Z" fill="#f0f0f0" />
-                    <circle cx="100" cy="100" r="25" fill="#ffffff" />
-                    <!-- Собака -->
-                    <path d="M 40 300 Q 70 310 80 280 L 70 350 L 50 380 L 60 380 L 70 350 Z" fill="#ffffff" />
-                    <circle cx="60" cy="260" r="20" fill="#ffffff" />
-                </svg>
+                <img src="https://images.unsplash.com/photo-1535295972055-1c762f4483e5?q=80&w=400&auto=format&fit=crop&fm=webp" alt="Девушка" style="filter: brightness(0) invert(1) drop-shadow(0px 25px 30px rgba(0,0,0,0.9));">
             </div>
 
-            <!-- Семья (Справа) -->
+            <!-- Семья -->
             <div class="figure figure-family fade-up">
-                <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0px 25px 30px rgba(0,0,0,0.9));">
-                    <!-- Основание -->
-                    <ellipse cx="150" cy="380" rx="120" ry="20" fill="#e0e0e0" />
-                    <!-- Взрослый -->
-                    <path d="M 80 150 Q 110 160 110 200 L 110 360 L 90 380 L 110 380 L 110 360 L 100 250 L 80 360 Z" fill="#f0f0f0" />
-                    <circle cx="90" cy="100" r="25" fill="#ffffff" />
-                    <!-- Взрослый 2 -->
-                    <path d="M 200 120 Q 230 130 220 170 L 230 360 L 210 380 L 230 380 L 220 360 L 210 230 L 200 360 Z" fill="#ffffff" />
-                    <circle cx="210" cy="70" r="25" fill="#ffffff" />
-                    <!-- Ребенок -->
-                    <path d="M 140 220 Q 160 230 160 260 L 160 360 L 140 380 L 160 380 L 160 360 L 150 300 Z" fill="#ffffff" />
-                    <circle cx="150" cy="190" r="18" fill="#ffffff" />
-                </svg>
+                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=400&auto=format&fit=crop&fm=webp" alt="Семья" style="filter: brightness(0) invert(1) drop-shadow(0px 25px 30px rgba(0,0,0,0.9));">
             </div>
         </div>
 
-        <!-- Нижний ряд (Парень с мячом по центру) -->
+        <!-- Парень с мячом -->
         <div class="row-bottom">
             <div class="figure figure-boy fade-up">
-                <svg viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0px 25px 30px rgba(0,0,0,0.9));">
-                    <!-- Основание -->
-                    <ellipse cx="100" cy="380" rx="70" ry="15" fill="#e0e0e0" />
-                    <!-- Тело чибика -->
-                    <path d="M 70 220 Q 100 240 130 220 L 130 340 L 70 340 Z" fill="#ffffff" />
-                    <!-- Голова большая -->
-                    <circle cx="100" cy="150" r="50" fill="#ffffff" />
-                    <!-- Мяч -->
-                    <circle cx="50" cy="280" r="25" fill="#f0f0f0" />
-                </svg>
+                <img src="https://images.unsplash.com/photo-1519766304817-4f37bda74a26?q=80&w=300&auto=format&fit=crop&fm=webp" alt="Парень" style="filter: brightness(0) invert(1) drop-shadow(0px 25px 30px rgba(0,0,0,0.9));">
             </div>
         </div>
 
@@ -306,7 +250,7 @@
         <h2>Для заказа пишите:</h2>
         <div class="btn-group">
             <a href="https://t.me/yasminych" class="btn" target="_blank">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437..498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 Telegram
             </a>
             <a href="https://wa.me/79172702005" class="btn" target="_blank">
