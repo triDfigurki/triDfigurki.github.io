@@ -5,101 +5,134 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>3D Печать | Фигурки по фото</title>
     <style>
-        /* --- БАЗОВЫЕ НАСТРОЙКИ И ШРИФТЫ --- */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap');
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a0a0a; /* Глубокий тёмный фон */
-            color: #ffffff;
+        /* --- БАЗОВЫЕ НАСТРОЙКИ --- */
+        body, html {
             margin: 0;
             padding: 0;
-            line-height: 1.6;
-            /* Легкое свечение на фоне */
-            background-image: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #0a0a0a 70%);
+            font-family: 'Inter', sans-serif;
+            background-color: #050505; /* Глубокий черный */
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 60px 20px;
+        /* --- АНИМАЦИИ ПОЯВЛЕНИЯ --- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* --- ЗАГОЛОВОК --- */
-        h1 {
-            font-size: 4rem; /* Очень крупный */
+        /* --- ПЕРВЫЙ ЭКРАН (HERO) --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding: 0 10%;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 5rem;
             font-weight: 800;
-            text-align: center;
-            margin-bottom: 10px;
-            letter-spacing: -1px;
-            background: linear-gradient(90deg, #ffffff, #a0a0a0);
+            line-height: 1.1;
+            margin: 0;
+            background: linear-gradient(90deg, #ffffff, #888888);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255,255,255,0.1);
         }
 
-        .subtitle {
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        /* Наклон фигурки парня */
+        .hero-figure {
+            width: 300px;
+            height: 400px;
+            transform: rotate(10deg); /* Наклон вправо */
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.2));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* --- ОПИСАНИЕ --- */
+        .description {
             text-align: center;
-            font-size: 1.2rem;
-            color: #a0a0a0;
-            margin-bottom: 60px;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 20px;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #cccccc;
             font-weight: 300;
         }
 
-        /* --- ТЕКСТ О СЕБЕ --- */
-        .about-text {
-            max-width: 800px;
-            margin: 0 auto 60px auto;
-            text-align: center;
-            font-size: 1.1rem;
-            color: #cccccc;
-        }
-
-        /* --- ГАЛЕРЕЯ (СЕТКА КАРТИНОК) --- */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 80px;
-        }
-
-        .card {
-            background: #141414;
-            border: 1px solid #262626;
-            border-radius: 20px;
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        /* --- ГАЛЕРЕЯ ФИГУРОК (ШАХМАТНЫЙ ПОРЯДОК) --- */
+        .gallery-section {
+            position: relative;
+            padding: 100px 10%;
+            min-height: 1200px;
             display: flex;
             flex-direction: column;
+            gap: 100px; /* Расстояние между фигурками */
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(255,255,255,0.05);
-            border-color: #444;
-        }
-
-        /* Место под картинку (пока здесь серый фон) */
-        .card-img {
-            width: 100%;
-            height: 250px;
-            background-color: #1f1f1f;
+        .figure-item {
             display: flex;
             align-items: center;
-            justify-content: center;
-            color: #555;
-            font-size: 0.9rem;
+            width: 100%;
+            position: relative;
+            /* Наложение друг на друга */
+            margin-top: -50px; 
         }
 
-        .card-title {
-            text-align: center;
-            padding: 20px;
-            font-weight: 500;
-            font-size: 1.1rem;
-            margin: 0;
+        /* Нечетные элементы (слева) */
+        .figure-item:nth-child(odd) {
+            justify-content: flex-start;
+        }
+        /* Четные элементы (справа) */
+        .figure-item:nth-child(even) {
+            justify-content: flex-end;
         }
 
-        /* --- КНОПКИ СВЯЗИ --- */
+        .svg-container {
+            width: 250px;
+            height: 350px;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.15));
+            transition: transform 0.1s linear; /* Для анимации скролла */
+        }
+
+        /* --- КОНТАКТЫ --- */
         .contacts {
+            text-align: center;
+            padding: 100px 20px 150px 20px;
+        }
+
+        .contacts h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .btn-group {
             display: flex;
             justify-content: center;
             gap: 20px;
@@ -109,86 +142,153 @@
         .btn {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            padding: 16px 40px;
+            gap: 10px;
+            padding: 15px 35px;
             font-size: 1.1rem;
-            font-weight: 500;
             text-decoration: none;
             border-radius: 50px;
             transition: all 0.3s ease;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
         }
 
-        .btn-tg {
-            background-color: #ffffff;
-            color: #000000;
+        .btn:hover {
+            background: #222;
+            border-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
         }
 
-        .btn-tg:hover {
-            background-color: #e0e0e0;
-            transform: scale(1.05);
+        .btn svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
         }
 
-        .btn-wa {
-            background-color: transparent;
-            color: #ffffff;
-            border: 1px solid #444;
+        /* --- АНИМАЦИЯ ПАРЕНИЯ --- */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(10deg); }
+            50% { transform: translateY(-20px) rotate(12deg); }
+            100% { transform: translateY(0px) rotate(10deg); }
         }
 
-        .btn-wa:hover {
-            background-color: #1a1a1a;
-            border-color: #666;
-            transform: scale(1.05);
-        }
-
-        /* Адаптация под телефоны */
+        /* --- АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ --- */
         @media (max-width: 768px) {
-            h1 { font-size: 2.8rem; }
-            .container { padding: 40px 15px; }
-            .contacts { flex-direction: column; }
-            .btn { width: 100%; box-sizing: border-box; }
+            .hero {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                padding-top: 100px;
+            }
+            .hero-text h1 { font-size: 3.5rem; }
+            .hero-image { margin-top: 50px; }
+            .hero-figure { width: 200px; height: 300px; }
+            .figure-item:nth-child(odd), .figure-item:nth-child(even) {
+                justify-content: center; /* На телефоне всё по центру */
+            }
+            .figure-item { margin-top: 20px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Заголовок -->
-        <h1>3D ПЕЧАТЬ</h1>
-        <div class="subtitle">Создание фигурок по вашим фотографиям</div>
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <section class="hero">
+        <div class="hero-text fade-up">
+            <h1>3D<br>ПЕЧАТЬ</h1>
+        </div>
+        <div class="hero-image fade-up" style="transition-delay: 0.3s;">
+            <!-- Векторная фигурка парня (стилизованная) -->
+            <svg class="hero-figure" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 20 C120 20 130 40 130 60 C130 80 115 90 100 90 C85 90 70 80 70 60 C70 40 80 20 100 20 Z M60 110 C60 90 80 90 100 100 C120 90 140 90 140 110 L150 200 L130 200 L120 140 L120 280 L80 280 L80 140 L70 200 L50 200 Z" fill="#ffffff" />
+            </svg>
+        </div>
+    </section>
 
-        <!-- Текст о себе -->
-        <div class="about-text">
-            <p>Превращаю фотографии в детализированные 3D-фигурки. Идеальный и уникальный подарок на Новый год, День рождения или любой другой праздник.</p>
-            <p>Работаю по фото людей (парные, семейные, одиночные), а также воплощаю в реальность любые другие ваши идеи и задумки.</p>
+    <!-- ОПИСАНИЕ -->
+    <section class="description fade-up">
+        <p>Детализированные 3D фигурки по вашим фотографиям! Идеальный и очень уникальный подарок на любой праздник. Также есть возможность печати любых других предметов по вашему желанию. Для заказа пишите в Telegram или WhatsApp.</p>
+    </section>
+
+    <!-- ГАЛЕРЕЯ ФИГУРОК -->
+    <section class="gallery-section">
+        
+        <!-- Девушка (слева) -->
+        <div class="figure-item fade-up">
+            <div class="svg-container scroll-spin">
+                <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Стилизованный силуэт девушки -->
+                    <path d="M100 20 C120 20 130 40 130 60 C130 80 115 90 100 90 C85 90 70 80 70 60 C70 40 80 20 100 20 Z M70 100 C90 100 110 100 130 100 C160 100 170 130 170 180 L150 300 L130 300 L140 200 L60 200 L70 300 L50 300 L30 180 C30 130 40 100 70 100 Z" fill="#ffffff" />
+                </svg>
+            </div>
         </div>
 
-        <!-- Галерея работ -->
-        <!-- ВАЖНО: Сюда мы потом вставим твои фотографии вместо серых блоков -->
-        <div class="gallery">
-            <div class="card">
-                <div class="card-img">[Фото: Парень]</div>
-                <h3 class="card-title">Парные фигурки</h3>
-            </div>
-            <div class="card">
-                <div class="card-img">[Фото: Девушка]</div>
-                <h3 class="card-title">Портреты по фото</h3>
-            </div>
-            <div class="card">
-                <div class="card-img">[Фото: Семья]</div>
-                <h3 class="card-title">Семейные композиции</h3>
-            </div>
-            <div class="card">
-                <div class="card-img">[Фото: Животные]</div>
-                <h3 class="card-title">Фигурки животных</h3>
+        <!-- Семья (справа) -->
+        <div class="figure-item fade-up">
+            <div class="svg-container scroll-spin">
+                <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Стилизованная семья (большой + маленький) -->
+                    <path d="M70 20 C85 20 90 35 90 50 C90 65 80 70 70 70 C60 70 50 65 50 50 C50 35 55 20 70 20 Z M40 90 C50 90 60 90 70 90 L80 180 L70 280 L50 280 L50 180 L40 280 L20 280 L30 180 Z M140 60 C155 60 160 75 160 90 C160 105 150 110 140 110 C130 110 120 105 120 90 C120 75 125 60 140 60 Z M110 130 C120 130 130 130 140 130 L150 220 L140 300 L125 300 L125 220 L115 300 L100 300 L110 220 Z" fill="#ffffff" />
+                </svg>
             </div>
         </div>
 
-        <!-- Кнопки -->
-        <div class="contacts">
-            <a href="https://t.me/yasminych" class="btn btn-tg" target="_blank">Написать в Telegram</a>
-            <a href="https://wa.me/79172702005" class="btn btn-wa" target="_blank">Написать в WhatsApp</a>
+        <!-- Собака (слева) -->
+        <div class="figure-item fade-up">
+            <div class="svg-container scroll-spin">
+                <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Стилизованная собака -->
+                    <path d="M60 50 C60 30 80 20 100 20 C120 20 140 30 140 50 L150 100 L130 110 L120 80 L80 80 L70 110 L50 100 Z M80 80 L80 200 L60 280 L80 280 L100 200 L120 280 L140 280 L120 200 L120 80 Z" fill="#ffffff" />
+                </svg>
+            </div>
         </div>
-    </div>
 
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contacts fade-up">
+        <h2>Связаться со мной</h2>
+        <div class="btn-group">
+            <!-- Кнопка Telegram с иконкой -->
+            <a href="https://t.me/yasminych" class="btn" target="_blank">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                Telegram
+            </a>
+            <!-- Кнопка WhatsApp с иконкой -->
+            <a href="https://wa.me/79172702005" class="btn" target="_blank">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- СКРИПТЫ АНИМАЦИИ -->
+    <script>
+        // 1. Плавное появление при прокрутке (снизу вверх)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // 2. Вращение фигурок при скролле
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const figures = document.querySelectorAll('.scroll-spin');
+            
+            figures.forEach((fig, index) => {
+                // Разная скорость вращения для каждой фигурки
+                const speed = (index + 1) * 0.1; 
+                fig.style.transform = `rotateY(${scrolled * speed}deg)`;
+            });
+        });
+    </script>
 </body>
 </html>
