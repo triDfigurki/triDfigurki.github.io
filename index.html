@@ -39,7 +39,7 @@
             justify-content: flex-start;
             min-height: 100vh;
             position: relative;
-            padding: 30px 10px;
+            padding: 20px 10px;
             box-sizing: border-box;
         }
 
@@ -47,8 +47,9 @@
             display: flex;
             width: 100%;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            margin-top: 20px;
         }
 
         /* Текст 3D печать */
@@ -57,11 +58,11 @@
             flex-direction: column;
             line-height: 0.8;
             margin-left: -15px; 
-            margin-top: 10px;
+            margin-top: 0;
         }
 
         .hero-title .text-3d {
-            font-size: 6rem; /* Сделал больше */
+            font-size: 7rem; /* Огромный 3D */
             font-weight: 300;
             color: var(--text-bright);
             transform: rotate(-15deg);
@@ -71,7 +72,7 @@
         }
 
         .hero-title .text-pechat {
-            font-size: 5.5rem; /* Сделал больше */
+            font-size: 6rem; /* Огромная печать */
             font-weight: 300;
             color: var(--text-bright);
             transform: rotate(-10deg);
@@ -82,31 +83,30 @@
 
         /* Картинка пары */
         .hero-img-container {
-            width: 60%; /* Увеличил размер */
-            max-width: 280px;
-            margin-top: -20px; 
-            margin-right: -10px; /* Сдвинул правее */
-            /* Наклоняем фигурку вправо */
-            transform: rotate(12deg); 
+            width: 70%; /* Сделал еще больше */
+            max-width: 320px;
+            margin-top: -30px; 
+            margin-right: -15px;
+            transform: rotate(15deg); /* Наклон вправо */
         }
 
         .hero-img-container img {
             width: 100%;
             height: auto;
-            /* Убираем фон (черный становится прозрачным) */
+            /* Жесткое удаление фона */
             mix-blend-mode: screen; 
-            filter: drop-shadow(0px 20px 30px rgba(0, 0, 0, 0.9));
+            filter: contrast(1.2) brightness(1.1) drop-shadow(0px 20px 30px rgba(0, 0, 0, 1));
             animation: float 6s ease-in-out infinite;
         }
 
-        /* Описание (опускаем ниже) */
+        /* Описание */
         .description-section {
             text-align: center;
             font-size: 1rem;
-            line-height: 1.6;
+            line-height: 1.5;
             color: var(--text-main);
             padding: 0 15px;
-            margin-top: 50px; /* Опустил описание ниже */
+            margin-top: 70px; /* Опустил еще ниже */
             max-width: 400px;
         }
 
@@ -140,14 +140,14 @@
         .figure img {
             width: 100%;
             height: auto;
-            mix-blend-mode: screen; 
-            filter: drop-shadow(0px 25px 35px rgba(0, 0, 0, 0.9));
+            mix-blend-mode: screen; /* Убираем фон */
+            filter: contrast(1.2) brightness(1.1) drop-shadow(0px 25px 35px rgba(0, 0, 0, 1));
         }
 
-        /* Увеличил размеры фигурок в галерее */
-        .figure-girl { max-width: 50%; }
-        .figure-family { max-width: 55%; }
-        .figure-boy { max-width: 45%; }
+        /* Увеличил фигурки в галерее */
+        .figure-girl { max-width: 55%; }
+        .figure-family { max-width: 60%; }
+        .figure-boy { max-width: 50%; }
 
         /* --- КОНТАКТЫ --- */
         .contacts {
@@ -199,14 +199,13 @@
 
         /* Настройки для больших экранов */
         @media (min-width: 768px) {
-            .hero { padding-top: 60px; }
-            .hero-title .text-3d { font-size: 9rem; }
-            .hero-title .text-pechat { font-size: 8rem; }
-            .hero-img-container { max-width: 400px; }
-            .description-section { font-size: 1.2rem; max-width: 700px; margin-top: 80px;}
-            .figure-girl { max-width: 300px; }
-            .figure-family { max-width: 350px; }
-            .figure-boy { max-width: 280px; }
+            .hero-title .text-3d { font-size: 10rem; }
+            .hero-title .text-pechat { font-size: 9rem; }
+            .hero-img-container { max-width: 450px; }
+            .description-section { font-size: 1.2rem; max-width: 700px; margin-top: 100px;}
+            .figure-girl { max-width: 320px; }
+            .figure-family { max-width: 380px; }
+            .figure-boy { max-width: 300px; }
         }
     </style>
 </head>
