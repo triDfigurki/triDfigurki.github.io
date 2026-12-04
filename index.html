@@ -7,12 +7,13 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap');
 
-        /* --- БАЗОВЫЕ НАСТРОЙКИ --- */
+        /* --- БАЗОВЫЕ НАСТРОЙКИ (ТЕМНО-СИНИЙ ФОН) --- */
         body, html {
             margin: 0;
             padding: 0;
             font-family: 'Inter', sans-serif;
-            background-color: #050505; /* Глубокий черный */
+            background-color: #060b19; 
+            background-image: radial-gradient(circle at 50% 0%, #0f1c3f 0%, #060b19 70%);
             color: #ffffff;
             overflow-x: hidden;
             scroll-behavior: smooth;
@@ -21,7 +22,7 @@
         /* --- АНИМАЦИИ ПОЯВЛЕНИЯ --- */
         .fade-up {
             opacity: 0;
-            transform: translateY(50px);
+            transform: translateY(40px);
             transition: opacity 1s ease-out, transform 1s ease-out;
         }
         .fade-up.visible {
@@ -33,16 +34,16 @@
         .hero {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             min-height: 100vh;
-            padding: 0 10%;
+            padding: 50px 5%;
             box-sizing: border-box;
-            position: relative;
+            gap: 40px;
         }
 
         .hero-text {
             flex: 1;
-            z-index: 2;
+            text-align: right;
         }
 
         .hero-text h1 {
@@ -50,49 +51,46 @@
             font-weight: 800;
             line-height: 1.1;
             margin: 0;
-            background: linear-gradient(90deg, #ffffff, #888888);
+            background: linear-gradient(90deg, #ffffff, #8ba1cf);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 40px rgba(255,255,255,0.1);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        .hero-image {
+        .hero-image-container {
             flex: 1;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1;
+            flex-direction: column;
+            align-items: flex-start;
         }
 
-        /* Наклон фигурки парня */
-        .hero-figure {
-            width: 300px;
-            height: 400px;
-            transform: rotate(10deg); /* Наклон вправо */
-            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.2));
-            animation: float 4s ease-in-out infinite;
+        /* Белая фигурка парня */
+        .hero-img {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            /* Тень от фигурки */
+            filter: drop-shadow(15px 15px 25px rgba(0, 0, 0, 0.8));
+            transform: rotate(5deg); /* Легкий наклон */
+            animation: float 5s ease-in-out infinite;
+            margin-bottom: 20px;
         }
 
-        /* --- ОПИСАНИЕ --- */
-        .description {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 100px 20px;
-            font-size: 1.3rem;
-            line-height: 1.8;
-            color: #cccccc;
-            font-weight: 300;
+        .description-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #b0c4de;
+            max-width: 450px;
         }
 
         /* --- ГАЛЕРЕЯ ФИГУРОК (ШАХМАТНЫЙ ПОРЯДОК) --- */
         .gallery-section {
             position: relative;
             padding: 100px 10%;
-            min-height: 1200px;
             display: flex;
             flex-direction: column;
-            gap: 100px; /* Расстояние между фигурками */
+            gap: 120px;
+            perspective: 1000px;
         }
 
         .figure-item {
@@ -100,24 +98,22 @@
             align-items: center;
             width: 100%;
             position: relative;
-            /* Наложение друг на друга */
-            margin-top: -50px; 
         }
 
-        /* Нечетные элементы (слева) */
+        /* Шахматный порядок */
         .figure-item:nth-child(odd) {
             justify-content: flex-start;
         }
-        /* Четные элементы (справа) */
         .figure-item:nth-child(even) {
             justify-content: flex-end;
         }
 
-        .svg-container {
-            width: 250px;
-            height: 350px;
-            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.15));
-            transition: transform 0.1s linear; /* Для анимации скролла */
+        .figure-img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            filter: drop-shadow(20px 20px 30px rgba(0, 0, 0, 0.9));
+            transition: transform 0.1s linear;
         }
 
         /* --- КОНТАКТЫ --- */
@@ -148,16 +144,16 @@
             text-decoration: none;
             border-radius: 50px;
             transition: all 0.3s ease;
-            background: #111;
-            border: 1px solid #333;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: #fff;
         }
 
         .btn:hover {
-            background: #222;
-            border-color: #fff;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #8ba1cf;
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+            box-shadow: 0 10px 20px rgba(139, 161, 207, 0.2);
         }
 
         .btn svg {
@@ -168,26 +164,20 @@
 
         /* --- АНИМАЦИЯ ПАРЕНИЯ --- */
         @keyframes float {
-            0% { transform: translateY(0px) rotate(10deg); }
-            50% { transform: translateY(-20px) rotate(12deg); }
-            100% { transform: translateY(0px) rotate(10deg); }
+            0% { transform: translateY(0px) rotate(5deg); }
+            50% { transform: translateY(-15px) rotate(8deg); }
+            100% { transform: translateY(0px) rotate(5deg); }
         }
 
         /* --- АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ --- */
-        @media (max-width: 768px) {
-            .hero {
-                flex-direction: column;
-                justify-content: center;
-                text-align: center;
-                padding-top: 100px;
-            }
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; gap: 20px; }
+            .hero-text { text-align: center; }
             .hero-text h1 { font-size: 3.5rem; }
-            .hero-image { margin-top: 50px; }
-            .hero-figure { width: 200px; height: 300px; }
-            .figure-item:nth-child(odd), .figure-item:nth-child(even) {
-                justify-content: center; /* На телефоне всё по центру */
-            }
-            .figure-item { margin-top: 20px; }
+            .hero-image-container { align-items: center; text-align: center; }
+            .hero-img { max-width: 220px; transform: rotate(0deg); }
+            .figure-item:nth-child(odd), .figure-item:nth-child(even) { justify-content: center; }
+            .figure-img { max-width: 200px; }
         }
     </style>
 </head>
@@ -198,17 +188,32 @@
         <div class="hero-text fade-up">
             <h1>3D<br>ПЕЧАТЬ</h1>
         </div>
-        <div class="hero-image fade-up" style="transition-delay: 0.3s;">
-            <!-- Векторная фигурка парня (стилизованная) -->
-            <svg class="hero-figure" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
-                <path d="M100 20 C120 20 130 40 130 60 C130 80 115 90 100 90 C85 90 70 80 70 60 C70 40 80 20 100 20 Z M60 110 C60 90 80 90 100 100 C120 90 140 90 140 110 L150 200 L130 200 L120 140 L120 280 L80 280 L80 140 L70 200 L50 200 Z" fill="#ffffff" />
+        <div class="hero-image-container fade-up" style="transition-delay: 0.3s;">
+            
+            <!-- Векторная 3D-модель ПАРНЯ -->
+            <svg class="hero-img" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#b0b0b0;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <!-- Голова -->
+                <circle cx="100" cy="50" r="25" fill="url(#grad1)" />
+                <!-- Тело (Худи) -->
+                <path d="M 70 80 Q 100 90 130 80 L 140 180 Q 100 200 60 180 Z" fill="url(#grad1)" />
+                <!-- Руки -->
+                <path d="M 60 100 L 40 180 L 50 190 L 70 120 Z" fill="url(#grad1)" />
+                <path d="M 140 100 L 160 180 L 150 190 L 130 120 Z" fill="url(#grad1)" />
+                <!-- Ноги -->
+                <path d="M 70 180 L 60 280 L 85 280 L 90 180 Z" fill="url(#grad1)" />
+                <path d="M 110 180 L 115 280 L 140 280 L 130 180 Z" fill="url(#grad1)" />
             </svg>
-        </div>
-    </section>
 
-    <!-- ОПИСАНИЕ -->
-    <section class="description fade-up">
-        <p>Детализированные 3D фигурки по вашим фотографиям! Идеальный и очень уникальный подарок на любой праздник. Также есть возможность печати любых других предметов по вашему желанию. Для заказа пишите в Telegram или WhatsApp.</p>
+            <div class="description-text">
+                Детализированные 3D фигурки по вашим фотографиям! Идеальный и очень уникальный подарок на любой праздник. Также есть возможность печати любых других предметов по вашему желанию.
+            </div>
+        </div>
     </section>
 
     <!-- ГАЛЕРЕЯ ФИГУРОК -->
@@ -216,46 +221,76 @@
         
         <!-- Девушка (слева) -->
         <div class="figure-item fade-up">
-            <div class="svg-container scroll-spin">
-                <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Стилизованный силуэт девушки -->
-                    <path d="M100 20 C120 20 130 40 130 60 C130 80 115 90 100 90 C85 90 70 80 70 60 C70 40 80 20 100 20 Z M70 100 C90 100 110 100 130 100 C160 100 170 130 170 180 L150 300 L130 300 L140 200 L60 200 L70 300 L50 300 L30 180 C30 130 40 100 70 100 Z" fill="#ffffff" />
-                </svg>
-            </div>
+            <svg class="figure-img scroll-spin" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#a0a0a0;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <!-- Голова и волосы -->
+                <circle cx="100" cy="50" r="22" fill="url(#grad2)" />
+                <path d="M 70 50 Q 60 100 70 120 Q 90 100 100 70 Q 110 100 130 120 Q 140 100 130 50 Z" fill="url(#grad2)" />
+                <!-- Топ -->
+                <path d="M 80 80 Q 100 85 120 80 L 125 130 L 75 130 Z" fill="url(#grad2)" />
+                <!-- Джинсы -->
+                <path d="M 75 130 L 70 280 L 95 280 L 100 150 L 105 280 L 130 280 L 125 130 Z" fill="url(#grad2)" />
+            </svg>
         </div>
 
         <!-- Семья (справа) -->
         <div class="figure-item fade-up">
-            <div class="svg-container scroll-spin">
-                <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Стилизованная семья (большой + маленький) -->
-                    <path d="M70 20 C85 20 90 35 90 50 C90 65 80 70 70 70 C60 70 50 65 50 50 C50 35 55 20 70 20 Z M40 90 C50 90 60 90 70 90 L80 180 L70 280 L50 280 L50 180 L40 280 L20 280 L30 180 Z M140 60 C155 60 160 75 160 90 C160 105 150 110 140 110 C130 110 120 105 120 90 C120 75 125 60 140 60 Z M110 130 C120 130 130 130 140 130 L150 220 L140 300 L125 300 L125 220 L115 300 L100 300 L110 220 Z" fill="#ffffff" />
-                </svg>
-            </div>
+            <svg class="figure-img scroll-spin" viewBox="0 0 250 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#a0a0a0;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <!-- Взрослый (слева) -->
+                <circle cx="60" cy="50" r="20" fill="url(#grad3)" />
+                <path d="M 40 80 Q 60 90 80 80 L 85 180 L 75 280 L 45 280 L 35 180 Z" fill="url(#grad3)" />
+                <!-- Взрослый (справа) -->
+                <circle cx="180" cy="40" r="20" fill="url(#grad3)" />
+                <path d="M 150 70 Q 180 80 210 70 L 220 190 L 200 280 L 160 280 L 140 190 Z" fill="url(#grad3)" />
+                <!-- Ребенок (в центре) -->
+                <circle cx="120" cy="100" r="15" fill="url(#grad3)" />
+                <path d="M 105 120 Q 120 125 135 120 L 140 200 L 130 260 L 110 260 L 100 200 Z" fill="url(#grad3)" />
+            </svg>
         </div>
 
         <!-- Собака (слева) -->
         <div class="figure-item fade-up">
-            <div class="svg-container scroll-spin">
-                <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Стилизованная собака -->
-                    <path d="M60 50 C60 30 80 20 100 20 C120 20 140 30 140 50 L150 100 L130 110 L120 80 L80 80 L70 110 L50 100 Z M80 80 L80 200 L60 280 L80 280 L100 200 L120 280 L140 280 L120 200 L120 80 Z" fill="#ffffff" />
-                </svg>
-            </div>
+            <svg class="figure-img scroll-spin" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#a0a0a0;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <!-- Голова -->
+                <ellipse cx="100" cy="100" rx="30" ry="25" fill="url(#grad4)" />
+                <!-- Уши -->
+                <ellipse cx="70" cy="100" rx="10" ry="20" fill="url(#grad4)" />
+                <ellipse cx="130" cy="100" rx="10" ry="20" fill="url(#grad4)" />
+                <!-- Тело -->
+                <path d="M 60 120 Q 100 140 140 120 L 130 220 Q 100 230 70 220 Z" fill="url(#grad4)" />
+                <!-- Лапы -->
+                <rect x="70" y="220" width="15" height="50" rx="5" fill="url(#grad4)" />
+                <rect x="115" y="220" width="15" height="50" rx="5" fill="url(#grad4)" />
+            </svg>
         </div>
 
     </section>
 
     <!-- КОНТАКТЫ -->
     <section class="contacts fade-up">
-        <h2>Связаться со мной</h2>
+        <h2>Для заказа пишите:</h2>
         <div class="btn-group">
-            <!-- Кнопка Telegram с иконкой -->
             <a href="https://t.me/yasminych" class="btn" target="_blank">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 Telegram
             </a>
-            <!-- Кнопка WhatsApp с иконкой -->
             <a href="https://wa.me/79172702005" class="btn" target="_blank">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 WhatsApp
@@ -263,9 +298,7 @@
         </div>
     </section>
 
-    <!-- СКРИПТЫ АНИМАЦИИ -->
     <script>
-        // 1. Плавное появление при прокрутке (снизу вверх)
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -278,14 +311,12 @@
             observer.observe(el);
         });
 
-        // 2. Вращение фигурок при скролле
         window.addEventListener('scroll', () => {
             const scrolled = window.scrollY;
             const figures = document.querySelectorAll('.scroll-spin');
             
             figures.forEach((fig, index) => {
-                // Разная скорость вращения для каждой фигурки
-                const speed = (index + 1) * 0.1; 
+                const speed = (index + 1) * 0.05; 
                 fig.style.transform = `rotateY(${scrolled * speed}deg)`;
             });
         });
