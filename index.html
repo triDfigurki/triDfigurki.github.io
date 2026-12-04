@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>3D Печать | Фигурки по фото</title>
     <style>
-        /* --- ЦВЕТА В СТИЛЕ GITHUB --- */
         :root {
             --bg-color: #0d1117;
             --text-main: #8b949e;
@@ -15,7 +14,6 @@
         body, html {
             margin: 0;
             padding: 0;
-            /* Используем надежный системный шрифт */
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
@@ -25,7 +23,7 @@
 
         .fade-up {
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(20px);
             transition: opacity 1s ease-out, transform 1s ease-out;
         }
         .fade-up.visible {
@@ -33,80 +31,90 @@
             transform: translateY(0);
         }
 
-        /* --- ПЕРВЫЙ ЭКРАН --- */
+        /* --- ГЛАВНЫЙ ЭКРАН (ВСЁ ВЛЕЗАЕТ НА ТЕЛЕФОН) --- */
         .hero {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             min-height: 100vh;
             position: relative;
-            padding: 0 5%;
+            padding: 40px 10px;
+            box-sizing: border-box;
         }
 
+        /* Верхняя часть: Текст и Фигурка */
+        .hero-top {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        /* Текст 3D печать */
         .hero-title {
-            position: absolute;
-            top: 20%;
-            left: 5%;
-            z-index: 10;
-            line-height: 0.85;
-            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 0.8;
+            margin-left: -10px; /* Сдвигаем текст сильно влево */
+            margin-top: 20px;
         }
 
         .hero-title .text-3d {
-            font-size: 8rem;
+            font-size: 4.5rem; /* Уменьшил, чтобы влезло на телефон */
             font-weight: 300;
             color: var(--text-bright);
+            transform: rotate(-15deg); /* Наклоняем 3D */
             display: block;
             letter-spacing: -2px;
+            margin-left: 15px;
         }
 
         .hero-title .text-pechat {
-            font-size: 7rem;
+            font-size: 4rem;
             font-weight: 300;
             color: var(--text-bright);
-            transform: rotate(-10deg);
+            transform: rotate(-10deg); /* Наклоняем печать */
             display: block;
-            margin-top: -10px;
-            margin-left: 20px;
+            margin-top: 5px;
             letter-spacing: -2px;
         }
 
+        /* Картинка пары */
         .hero-img-container {
-            position: relative;
-            z-index: 5;
-            margin-left: 20%;
-            margin-top: 50px;
-            width: 100%;
-            max-width: 400px;
+            width: 55%; /* Занимает чуть больше половины экрана */
+            max-width: 220px;
+            margin-top: -10px; /* Поднимаем выше */
         }
 
         .hero-img-container img {
             width: 100%;
             height: auto;
-            filter: drop-shadow(0px 30px 40px rgba(0, 0, 0, 0.9));
+            /* Магия: убирает белый фон у PNG и делает тень */
+            mix-blend-mode: screen; 
+            filter: drop-shadow(0px 15px 20px rgba(0, 0, 0, 0.9));
             animation: float 6s ease-in-out infinite;
         }
 
-        /* --- ОПИСАНИЕ --- */
+        /* Описание сразу под фигуркой */
         .description-section {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 80px 20px;
             text-align: center;
-            font-size: 1.1rem;
-            line-height: 1.8;
+            font-size: 0.95rem;
+            line-height: 1.6;
             color: var(--text-main);
-            font-weight: 300;
+            padding: 0 10px;
+            margin-top: 10px;
+            max-width: 400px;
         }
 
-        /* --- ГАЛЕРЕЯ --- */
+        /* --- ГАЛЕРЕЯ (Ниже экрана) --- */
         .gallery-section {
             position: relative;
             padding: 50px 5%;
             display: flex;
             flex-direction: column;
             gap: 60px;
-            perspective: 1000px;
         }
 
         .row-top {
@@ -130,24 +138,24 @@
         .figure img {
             width: 100%;
             height: auto;
+            mix-blend-mode: screen; 
             filter: drop-shadow(0px 25px 35px rgba(0, 0, 0, 0.9));
         }
 
-        /* Размеры картинок */
-        .figure-girl { max-width: 280px; }
-        .figure-family { max-width: 320px; }
-        .figure-boy { max-width: 240px; }
+        .figure-girl { max-width: 45%; }
+        .figure-family { max-width: 50%; }
+        .figure-boy { max-width: 40%; }
 
         /* --- КОНТАКТЫ --- */
         .contacts {
             text-align: center;
-            padding: 80px 20px 120px 20px;
+            padding: 60px 20px 100px 20px;
             border-top: 1px solid #21262d;
         }
 
         .contacts h2 {
-            font-size: 1.8rem;
-            margin-bottom: 30px;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
             font-weight: 300;
             color: var(--text-bright);
         }
@@ -155,16 +163,16 @@
         .btn-group {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 12px 30px;
-            font-size: 1rem;
+            gap: 8px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
             text-decoration: none;
             border-radius: 8px;
             transition: all 0.3s ease;
@@ -176,26 +184,26 @@
         .btn:hover {
             background: #30363d;
             border-color: #58a6ff;
-            transform: translateY(-3px);
         }
 
-        .btn svg { width: 20px; height: 20px; fill: #fff; }
+        .btn svg { width: 18px; height: 18px; fill: #fff; }
 
         @keyframes float {
             0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-8px); }
             100% { transform: translateY(0px); }
         }
 
-        @media (max-width: 900px) {
-            .hero { flex-direction: column; justify-content: flex-start; padding-top: 80px;}
-            .hero-title { position: relative; top: 0; left: 0; text-align: center; margin-bottom: 20px;}
-            .hero-title .text-3d { font-size: 5rem; }
-            .hero-title .text-pechat { font-size: 4.5rem; margin-left: 0; }
-            .hero-img-container { margin-left: 0; max-width: 280px; }
-            
-            .row-top { flex-direction: column; align-items: center; gap: 40px; }
-            .figure-family { margin-top: 0; }
+        /* Настройки для больших экранов (планшеты/ПК) */
+        @media (min-width: 768px) {
+            .hero { padding-top: 80px; }
+            .hero-title .text-3d { font-size: 8rem; }
+            .hero-title .text-pechat { font-size: 7rem; }
+            .hero-img-container { max-width: 350px; }
+            .description-section { font-size: 1.1rem; max-width: 700px; }
+            .figure-girl { max-width: 280px; }
+            .figure-family { max-width: 320px; }
+            .figure-boy { max-width: 240px; }
         }
     </style>
 </head>
@@ -203,43 +211,45 @@
 
     <!-- ПЕРВЫЙ ЭКРАН -->
     <section class="hero">
-        <div class="hero-title fade-up">
-            <span class="text-3d">3D</span>
-            <span class="text-pechat">печать</span>
+        <div class="hero-top fade-up">
+            <div class="hero-title">
+                <span class="text-3d">3D</span>
+                <span class="text-pechat">печать</span>
+            </div>
+            
+            <div class="hero-img-container">
+                <!-- ТВОЕ ФОТО ПАРЫ -->
+                <img src="IMG_5476.png" alt="3D Пара">
+            </div>
         </div>
-        
-        <div class="hero-img-container fade-up" style="transition-delay: 0.3s;">
-            <!-- Вместо рисунка тут теперь твоя реальная фотография пары (вшита в код) -->
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iNDYwIiByeD0iMTQwIiByeT0iMjUiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTUwIDE1MCBRMTgwIDE2MCAxODAgMjAwIEwxNzAgNDAwIEwxNTAgNDYwIEwxNzAgNDYwIEwxODAgNDAwIEwyMDAgMzUwIEwyMDAgMjAwIFoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIxMjAiIHI9IjI1IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTIzMCAxODAgUTI2MCAxOTAgMjUwIDIzMCBMMjUwIDQxMCBMMjMwIDQ2MCBMMjUwIDQ2MCBMMjYwIDQxMCBMMjgwIDM4MCBMMjcwIDIzMCBaIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjQwIiBjeT0iMTUwIiByPSIyMiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xODAgMjIwIFEyMTAgMjEwIDIzMCAyMjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PC9zdmc+" alt="3D Пара" style="filter: drop-shadow(0px 30px 40px rgba(0,0,0,0.9));">
-        </div>
-    </section>
 
-    <!-- ОПИСАНИЕ -->
-    <section class="description-section fade-up">
-        <p>Детализированные 3D фигурки по вашим фотографиям!<br>
-        Идеальный и очень уникальный подарок на любой праздник<br><br>
-        Также есть возможность печати любых других предметов по вашему желанию</p>
+        <!-- ОПИСАНИЕ (СРАЗУ ПОД ФИГУРКОЙ) -->
+        <div class="description-section fade-up" style="transition-delay: 0.2s;">
+            <p>Детализированные 3D фигурки по вашим фотографиям!<br>
+            Идеальный и очень уникальный подарок на любой праздник<br><br>
+            Также есть возможность печати любых других предметов по вашему желанию</p>
+        </div>
     </section>
 
     <!-- ГАЛЕРЕЯ -->
     <section class="gallery-section">
         
         <div class="row-top">
-            <!-- Девушка с собакой (Вшито в код) -->
+            <!-- Девушка с собакой -->
             <div class="figure figure-girl fade-up">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNDAwIj48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMzgwIiByeD0iODAiIHJ5PSIyMCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik04MCAxNTAgUTExMCAxNjAgMTIwIDIwMCBMMTMwIDM1MCBMMTAwIDM4MCBMMTIwIDM4MCBMMTIwIDM1MCBMMTAwIDI1MCBMOTAgMzUwIFoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjI1IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTUwIDI4MCBRNzAgMjkwIDgwIDI3MCBMNzUgMzUwIEw2MCAzODAgTDcwIDM4MCBMNzUgMzUwIFoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI2NSIgY3k9IjI1MCIgcj0iMjAiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" alt="Девушка с собакой" style="filter: drop-shadow(0px 25px 35px rgba(0,0,0,0.9));">
+                <img src="IMG_5475.png" alt="Девушка с собакой">
             </div>
 
-            <!-- Семья (Вшито в код) -->
+            <!-- Семья -->
             <div class="figure figure-family fade-up">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDAwIj48ZWxsaXBzZSBjeD0iMTUwIiBjeT0iMzgwIiByeD0iMTIwIiByeT0iMjAiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNODAgMTUwIFExMTAgMTYwIDExMCAyMDAgTDExMCAzNjAgTDkwIDM4MCBMMTEwIDM4MCBMMTEwIDM2MCBMMTAwIDI1MCBMODAgMzYwIFoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjEwMCIgcj0iMjUiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjAwIDEyMCBRMjMwIDEzMCAyMjAgMTcwIEwyMzAgMzYwIEwyMTAgMzgwIEwyMzAgMzgwIEwyMjAgMzYwIEwyMTAgMjMwIEwyMDAgMzYwIFoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMTAiIGN5PSI3MCIgcj0iMjUiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTQwIDIyMCBRMTYwIDIzMCAxNjAgMjYwIEwxNjAgMzYwIEwxNDAgMzgwIEwxNjAgMzgwIEwxNjAgMzYwIEwxNTAgMzAwIFoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxOTAiIHI9IjE4IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Семья" style="filter: drop-shadow(0px 25px 35px rgba(0,0,0,0.9));">
+                <img src="IMG_5477.png" alt="Семья">
             </div>
         </div>
 
-        <!-- Парень с мячом (Вшито в код) -->
+        <!-- Парень с мячом -->
         <div class="row-bottom">
             <div class="figure figure-boy fade-up">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNDAwIj48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMzgwIiByeD0iNzAiIHJ5PSIxNSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik03MCAyMjAgUTEwMCAyNDAgMTMwIDIyMCBMMTMwIDM0MCBMNzAgMzQwIFoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxNTAiIHI9IjUwIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSIyODAiIHI9IjI1IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Парень с мячом" style="filter: drop-shadow(0px 25px 35px rgba(0,0,0,0.9));">
+                <img src="IMG_5519.png" alt="Парень с мячом">
             </div>
         </div>
 
