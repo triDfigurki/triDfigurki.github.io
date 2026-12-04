@@ -3,33 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой сайт</title>
+    <title>3D Печать | Фигурки по фото</title>
     <style>
+        /* --- БАЗОВЫЕ НАСТРОЙКИ И ШРИФТЫ --- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap');
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f9;
-            color: #333;
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a; /* Глубокий тёмный фон */
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            /* Легкое свечение на фоне */
+            background-image: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #0a0a0a 70%);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- ЗАГОЛОВОК --- */
+        h1 {
+            font-size: 4rem; /* Очень крупный */
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        /* --- ТЕКСТ О СЕБЕ --- */
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto 60px auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #cccccc;
+        }
+
+        /* --- ГАЛЕРЕЯ (СЕТКА КАРТИНОК) --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: #141414;
+            border: 1px solid #262626;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255,255,255,0.05);
+            border-color: #444;
+        }
+
+        /* Место под картинку (пока здесь серый фон) */
+        .card-img {
+            width: 100%;
+            height: 250px;
+            background-color: #1f1f1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .card-title {
+            text-align: center;
+            padding: 20px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* --- КНОПКИ СВЯЗИ --- */
+        .contacts {
             display: flex;
             justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
             align-items: center;
-            height: 100vh;
-            margin: 0;
-            text-align: center;
+            justify-content: center;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
         }
-        .card {
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+        .btn-tg {
+            background-color: #ffffff;
+            color: #000000;
         }
-        h1 { color: #2c3e50; }
-        p { color: #555; font-size: 18px; }
+
+        .btn-tg:hover {
+            background-color: #e0e0e0;
+            transform: scale(1.05);
+        }
+
+        .btn-wa {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #444;
+        }
+
+        .btn-wa:hover {
+            background-color: #1a1a1a;
+            border-color: #666;
+            transform: scale(1.05);
+        }
+
+        /* Адаптация под телефоны */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .container { padding: 40px 15px; }
+            .contacts { flex-direction: column; }
+            .btn { width: 100%; box-sizing: border-box; }
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>Привет! Это мой сайт.</h1>
-        <p>Я создал его бесплатно на GitHub Pages.</p>
+
+    <div class="container">
+        <!-- Заголовок -->
+        <h1>3D ПЕЧАТЬ</h1>
+        <div class="subtitle">Создание фигурок по вашим фотографиям</div>
+
+        <!-- Текст о себе -->
+        <div class="about-text">
+            <p>Превращаю фотографии в детализированные 3D-фигурки. Идеальный и уникальный подарок на Новый год, День рождения или любой другой праздник.</p>
+            <p>Работаю по фото людей (парные, семейные, одиночные), а также воплощаю в реальность любые другие ваши идеи и задумки.</p>
+        </div>
+
+        <!-- Галерея работ -->
+        <!-- ВАЖНО: Сюда мы потом вставим твои фотографии вместо серых блоков -->
+        <div class="gallery">
+            <div class="card">
+                <div class="card-img">[Фото: Парень]</div>
+                <h3 class="card-title">Парные фигурки</h3>
+            </div>
+            <div class="card">
+                <div class="card-img">[Фото: Девушка]</div>
+                <h3 class="card-title">Портреты по фото</h3>
+            </div>
+            <div class="card">
+                <div class="card-img">[Фото: Семья]</div>
+                <h3 class="card-title">Семейные композиции</h3>
+            </div>
+            <div class="card">
+                <div class="card-img">[Фото: Животные]</div>
+                <h3 class="card-title">Фигурки животных</h3>
+            </div>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="contacts">
+            <a href="https://t.me/yasminych" class="btn btn-tg" target="_blank">Написать в Telegram</a>
+            <a href="https://wa.me/79172702005" class="btn btn-wa" target="_blank">Написать в WhatsApp</a>
+        </div>
     </div>
+
 </body>
 </html>
