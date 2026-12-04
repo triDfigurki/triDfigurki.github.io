@@ -31,7 +31,7 @@
             transform: translateY(0);
         }
 
-        /* --- ГЛАВНЫЙ ЭКРАН (ВСЁ ВЛЕЗАЕТ НА ТЕЛЕФОН) --- */
+        /* --- ГЛАВНЫЙ ЭКРАН --- */
         .hero {
             display: flex;
             flex-direction: column;
@@ -39,16 +39,15 @@
             justify-content: flex-start;
             min-height: 100vh;
             position: relative;
-            padding: 40px 10px;
+            padding: 30px 10px;
             box-sizing: border-box;
         }
 
-        /* Верхняя часть: Текст и Фигурка */
         .hero-top {
             display: flex;
             width: 100%;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             margin-bottom: 20px;
         }
 
@@ -57,64 +56,67 @@
             display: flex;
             flex-direction: column;
             line-height: 0.8;
-            margin-left: -10px; /* Сдвигаем текст сильно влево */
-            margin-top: 20px;
+            margin-left: -15px; 
+            margin-top: 10px;
         }
 
         .hero-title .text-3d {
-            font-size: 4.5rem; /* Уменьшил, чтобы влезло на телефон */
+            font-size: 6rem; /* Сделал больше */
             font-weight: 300;
             color: var(--text-bright);
-            transform: rotate(-15deg); /* Наклоняем 3D */
+            transform: rotate(-15deg);
             display: block;
-            letter-spacing: -2px;
-            margin-left: 15px;
+            letter-spacing: -3px;
+            margin-left: 20px;
         }
 
         .hero-title .text-pechat {
-            font-size: 4rem;
+            font-size: 5.5rem; /* Сделал больше */
             font-weight: 300;
             color: var(--text-bright);
-            transform: rotate(-10deg); /* Наклоняем печать */
+            transform: rotate(-10deg);
             display: block;
             margin-top: 5px;
-            letter-spacing: -2px;
+            letter-spacing: -3px;
         }
 
         /* Картинка пары */
         .hero-img-container {
-            width: 55%; /* Занимает чуть больше половины экрана */
-            max-width: 220px;
-            margin-top: -10px; /* Поднимаем выше */
+            width: 60%; /* Увеличил размер */
+            max-width: 280px;
+            margin-top: -20px; 
+            margin-right: -10px; /* Сдвинул правее */
+            /* Наклоняем фигурку вправо */
+            transform: rotate(12deg); 
         }
 
         .hero-img-container img {
             width: 100%;
             height: auto;
-            /* Магия: убирает белый фон у PNG и делает тень */
+            /* Убираем фон (черный становится прозрачным) */
             mix-blend-mode: screen; 
-            filter: drop-shadow(0px 15px 20px rgba(0, 0, 0, 0.9));
+            filter: drop-shadow(0px 20px 30px rgba(0, 0, 0, 0.9));
             animation: float 6s ease-in-out infinite;
         }
 
-        /* Описание сразу под фигуркой */
+        /* Описание (опускаем ниже) */
         .description-section {
             text-align: center;
-            font-size: 0.95rem;
+            font-size: 1rem;
             line-height: 1.6;
             color: var(--text-main);
-            padding: 0 10px;
-            margin-top: 10px;
+            padding: 0 15px;
+            margin-top: 50px; /* Опустил описание ниже */
             max-width: 400px;
         }
 
-        /* --- ГАЛЕРЕЯ (Ниже экрана) --- */
+        /* --- ГАЛЕРЕЯ --- */
         .gallery-section {
             position: relative;
-            padding: 50px 5%;
+            padding: 20px 5% 50px 5%;
             display: flex;
             flex-direction: column;
-            gap: 60px;
+            gap: 40px;
         }
 
         .row-top {
@@ -128,7 +130,7 @@
             display: flex;
             justify-content: center;
             width: 100%;
-            margin-top: -30px;
+            margin-top: -20px;
         }
 
         .figure {
@@ -142,9 +144,10 @@
             filter: drop-shadow(0px 25px 35px rgba(0, 0, 0, 0.9));
         }
 
-        .figure-girl { max-width: 45%; }
-        .figure-family { max-width: 50%; }
-        .figure-boy { max-width: 40%; }
+        /* Увеличил размеры фигурок в галерее */
+        .figure-girl { max-width: 50%; }
+        .figure-family { max-width: 55%; }
+        .figure-boy { max-width: 45%; }
 
         /* --- КОНТАКТЫ --- */
         .contacts {
@@ -171,8 +174,8 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 20px;
-            font-size: 0.9rem;
+            padding: 12px 25px;
+            font-size: 0.95rem;
             text-decoration: none;
             border-radius: 8px;
             transition: all 0.3s ease;
@@ -190,20 +193,20 @@
 
         @keyframes float {
             0% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-10px); }
             100% { transform: translateY(0px); }
         }
 
-        /* Настройки для больших экранов (планшеты/ПК) */
+        /* Настройки для больших экранов */
         @media (min-width: 768px) {
-            .hero { padding-top: 80px; }
-            .hero-title .text-3d { font-size: 8rem; }
-            .hero-title .text-pechat { font-size: 7rem; }
-            .hero-img-container { max-width: 350px; }
-            .description-section { font-size: 1.1rem; max-width: 700px; }
-            .figure-girl { max-width: 280px; }
-            .figure-family { max-width: 320px; }
-            .figure-boy { max-width: 240px; }
+            .hero { padding-top: 60px; }
+            .hero-title .text-3d { font-size: 9rem; }
+            .hero-title .text-pechat { font-size: 8rem; }
+            .hero-img-container { max-width: 400px; }
+            .description-section { font-size: 1.2rem; max-width: 700px; margin-top: 80px;}
+            .figure-girl { max-width: 300px; }
+            .figure-family { max-width: 350px; }
+            .figure-boy { max-width: 280px; }
         }
     </style>
 </head>
@@ -218,12 +221,12 @@
             </div>
             
             <div class="hero-img-container">
-                <!-- ТВОЕ ФОТО ПАРЫ -->
+                <!-- ФОТО ПАРЫ -->
                 <img src="IMG_5476.png" alt="3D Пара">
             </div>
         </div>
 
-        <!-- ОПИСАНИЕ (СРАЗУ ПОД ФИГУРКОЙ) -->
+        <!-- ОПИСАНИЕ -->
         <div class="description-section fade-up" style="transition-delay: 0.2s;">
             <p>Детализированные 3D фигурки по вашим фотографиям!<br>
             Идеальный и очень уникальный подарок на любой праздник<br><br>
